@@ -1,0 +1,12 @@
+@Library('roboshop-shared-lib')_
+
+def configMap = [
+    project: "roboshop",
+    component: "payment"
+]
+if ( ! env.BRANCH_NAME.equalsIgnoreCase('main')){
+    pythonPYPipeline(configMap)
+}
+else{
+    echo "Please follow production process"
+}
